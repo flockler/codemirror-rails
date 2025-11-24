@@ -2,6 +2,13 @@ require_relative 'boot'
 
 require 'rails/all'
 
+# Explicitly require sprockets for Rails 7+ compatibility
+begin
+  require 'sprockets/railtie'
+rescue LoadError
+  # sprockets-rails not available
+end
+
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
 Bundler.require(*Rails.groups)
